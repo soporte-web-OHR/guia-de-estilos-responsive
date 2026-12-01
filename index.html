@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía de Estilos Responsive (Copy)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: manual de marca editorial, sobrio y técnico
+   IDEA: un manual impreso con columna lateral, línea y punto
+   PICTURE: el banner real transformándose entre formatos con sus zonas trazadas
+   COLOUR and TYPE: gris papel, tinta negra, azul eléctrico, tarjetas negras; DM Mono + Inter
+   LAYOUT: riel izquierdo fijo en escritorio, secciones en bandas, apila en móvil */
+:root{color-scheme:light;--bg:#EDEDEB;--ink:#111;--mut:#444;--rule:#BDBDB8;--blue:#2B2BE0;--blue2:#E6E6FF;--navy:#0D2B5E}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.mono{font-family:'DM Mono',ui-monospace,monospace}
+.wrap{display:grid;grid-template-columns:140px minmax(0,1fr);max-width:1400px;margin:0 auto;position:relative}
+.rail{border-right:1px solid var(--ink);position:relative}
+.rail .in{position:sticky;top:0;height:100vh;padding:40px 18px 32px 28px;display:flex;flex-direction:column;justify-content:space-between;font:12px/1.4 'DM Mono',monospace}
+.rail .dot{position:absolute;right:-7px;top:50%;width:13px;height:13px;border-radius:50%;background:var(--ink)}
+.rail a{color:var(--ink);text-decoration:none;display:block;padding:3px 0}.rail a:hover{color:var(--blue)}
+main{min-width:0}
+.band{padding:clamp(28px,4vw,56px) clamp(18px,4vw,56px);border-bottom:1px solid var(--ink)}
+.top{display:flex;justify-content:space-between;gap:16px;font:12px/1.4 'DM Mono',monospace}
+h1,h2{font-family:'DM Mono',monospace;font-weight:300;letter-spacing:-.04em;line-height:1.02;margin:0;text-wrap:balance}
+h1{font-size:clamp(44px,6.4vw,84px)}
+h2{font-size:clamp(30px,3.1vw,44px);hyphens:auto;overflow-wrap:anywhere}
+p{margin:0;max-width:66ch;text-wrap:pretty;color:#333}
+.pill{display:inline-flex;align-items:center;background:var(--blue);color:#fff;font:12px 'DM Mono',monospace;padding:6px 14px;border-radius:999px}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,44px);align-items:stretch;margin-top:28px}
+.hero .txt{display:flex;flex-direction:column;gap:20px}
+.fmt{display:flex;flex-direction:column;gap:6px}
+.fmt .g{font:12px 'DM Mono',monospace;color:var(--mut);margin-top:6px}
+.fmt button{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:44px;padding:8px 14px;border:1px solid var(--rule);border-radius:12px;background:transparent;color:var(--ink);font:14px 'DM Mono',monospace;cursor:pointer;transition:all .35s}
+.fmt button span{font-size:12px;opacity:.8}
+.fmt button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.fmt button:focus-visible,.btn:focus-visible,.chk input:focus-visible+span{outline:2px solid var(--blue);outline-offset:2px}
+.ctl{display:flex;gap:8px;flex-wrap:wrap}
+.btn{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:#fff;font:12px 'DM Mono',monospace;cursor:pointer}
+.btn.o{background:transparent;color:var(--ink)}
+.stage{background:#fff;border-radius:16px;border:1px solid var(--ink);display:flex;flex-direction:column;min-height:480px;overflow:hidden}
+.stage .hd{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding:14px 18px;border-bottom:1px solid var(--rule);font:12px/1.35 'DM Mono',monospace}
+.stage .hd b{font-weight:400;font-size:clamp(18px,2.2vw,26px);letter-spacing:-.03em;display:block}
+.box{flex:1;position:relative;display:flex;align-items:center;justify-content:center;padding:28px;min-height:360px;background:repeating-linear-gradient(0deg,transparent 0 23px,#f0f0ee 23px 24px),repeating-linear-gradient(90deg,transparent 0 23px,#f0f0ee 23px 24px)}
+.frame{position:relative;background:var(--navy);border-radius:8px;box-shadow:0 0 0 1px var(--ink);transition:width .9s cubic-bezier(.7,0,.2,1),height .9s cubic-bezier(.7,0,.2,1)}
+.vm{position:absolute;display:flex;align-items:center;justify-content:center;background:#F8F6EE;color:#22323A;font-family:Inter,sans-serif;letter-spacing:.01em;box-shadow:0 1px 3px rgba(0,0,0,.18);transition:all .9s cubic-bezier(.7,0,.2,1);white-space:nowrap}
+.frame img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;border-radius:8px;transition:opacity .35s}
+.z{position:absolute;border:2px solid;border-radius:6px;pointer-events:none;transition:all .9s cubic-bezier(.7,0,.2,1)}
+.z i{position:absolute;left:-2px;top:-2px;font:11px/1 'DM Mono',monospace;font-style:normal;padding:4px 7px;border-radius:6px 0 6px 0;white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;padding:12px 18px;border-top:1px solid var(--rule);font:12px 'DM Mono',monospace}
+.legend span{display:flex;align-items:center;gap:7px}.legend s{width:12px;height:12px;border-radius:3px;border:1px solid var(--ink)}
+.nav{display:flex;gap:6px;overflow-x:auto;padding:12px clamp(18px,4vw,56px);border-bottom:1px solid var(--ink);background:var(--bg)}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font:12px 'DM Mono',monospace;padding:8px 14px;border:1px solid var(--rule);border-radius:999px}
+.nav a:hover{border-color:var(--blue);color:var(--blue)}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5}}
+.sec{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,48px)}
+.sec .lead{display:flex;flex-direction:column;gap:14px}
+.num{font:12px 'DM Mono',monospace;color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font:12px 'DM Mono',monospace;color:var(--mut);text-align:left;font-weight:400;padding:0 14px 8px 0;border-bottom:1px solid var(--ink)}
+td{padding:13px 14px 13px 0;border-bottom:1px solid var(--rule);vertical-align:top;color:#333}
+tr:last-child td{border-bottom-color:var(--ink)}
+td.k{font:16px 'DM Mono',monospace;color:var(--ink)}
+td.d{font:clamp(17px,2vw,22px) 'DM Mono',monospace;letter-spacing:-.02em;color:var(--ink);white-space:nowrap}
+.acc{font-family:'DM Mono',monospace;color:var(--blue);font-weight:500}
+.scale{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:24px}
+.scale div{display:flex;flex-direction:column;gap:6px;font:12px 'DM Mono',monospace}
+.scale i{display:block;border-radius:10px}
+.note{background:var(--blue);color:#fff;border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:6px;max-width:420px;margin-top:22px;margin-left:auto}
+.note p{color:var(--blue2);font-size:14px}
+.cta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.big{font:clamp(20px,2.2vw,26px)/1.3 'DM Mono',monospace;letter-spacing:-.02em;color:var(--ink);max-width:none}
+.dark{background:var(--ink);color:#fff;border-radius:16px;padding:20px 22px;display:flex;flex-direction:column}
+.dark .r{display:grid;grid-template-columns:32px minmax(0,1fr);padding:11px 0;border-top:1px solid #3a3a3a;font-size:15px}
+.dark .r b{font:12px 'DM Mono',monospace;color:#BDBDF8;font-weight:400;padding-top:3px}
+.rows .r{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:20px;padding:14px 0;border-top:1px solid var(--rule)}
+.rows .r:first-child{border-top-color:var(--ink)}.rows .r:last-child{border-bottom:1px solid var(--ink)}
+.rows .r>span:first-child{font:17px 'DM Mono',monospace}
+.check{background:var(--blue);color:#fff}
+.check p{color:var(--blue2)}
+.chk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px;margin-top:22px}
+.chk label{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid #8C8CF2;cursor:pointer;min-height:44px;font-size:15px}
+.chk input{position:absolute;opacity:0;width:1px;height:1px}
+.chk label span{flex:none;width:18px;height:18px;border:1.5px solid #fff;border-radius:4px;margin-top:3px;display:grid;place-items:center}
+.chk input:checked+span{background:#fff}
+.chk input:checked+span::after{content:'';width:9px;height:5px;border-left:2px solid var(--blue);border-bottom:2px solid var(--blue);transform:rotate(-45deg) translate(1px,-1px)}
+.prog{display:flex;align-items:center;gap:14px;margin-top:18px;font:12px 'DM Mono',monospace}
+.bar{flex:1;height:6px;background:#5555E8;border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:#fff;width:0;transition:width .3s}
+.close{background:var(--ink);color:#E8E8E8;border-radius:14px;padding:16px 20px;margin-top:22px;font-size:15px}
+footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:12px 'DM Mono',monospace;padding:22px clamp(18px,4vw,56px) 36px}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.rail{display:none}.hero,.sec,.cta{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.chk{grid-template-columns:minmax(0,1fr)}.rows .r{grid-template-columns:minmax(0,1fr);gap:4px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font:12px 'DM Mono',monospace;color:var(--mut)}.box{padding:16px;min-height:280px}.stage{min-height:360px}}
+@media(prefers-reduced-motion:reduce){.frame,.z,.fmt button{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <aside class="rail" aria-label="Índice">
+    <div class="in">
+      <span>Equipo<br>Web</span>
+      <nav>
+        <a href="#tamanos">01 Tamaños</a><a href="#cta">02 CTA</a><a href="#lineamientos">03 Diseño</a><a href="#entrega">04 Entrega</a><a href="#checklist">05 Checklist</a>
+      </nav>
+      <span>Dic 2026</span>
+    </div>
+    <span class="dot"></span>
+  </aside>
+
+  <main>
+    <section class="band">
+      <div class="top"><span>Documento de<br>referencia interno</span><span style="text-align:right">Actualizado<br><span style="font-size:20px">Dic 2026</span></span></div>
+      <div class="hero">
+        <div class="txt">
+          <span class="pill" style="align-self:flex-start">Banners y Promociones · Sitio Web</span>
+          <h1>Guía de Estilos Responsive</h1>
+          <p>Esta guía establece los lineamientos técnicos y de diseño para la creación y entrega de materiales de campañas promocionales destinados al sitio web. El objetivo es garantizar una correcta adaptación a diferentes dispositivos y optimizar los tiempos de implementación.</p>
+          <div class="fmt" id="fmt"></div>
+          <div class="ctl"><button class="btn" id="play" type="button">Pausar</button><button class="btn o" id="zt" type="button" aria-pressed="true">Ocultar zonas</button></div>
+        </div>
+        <figure class="stage" style="margin:0" aria-label="Animación: la promoción adaptándose a cada formato">
+          <div class="hd"><span><span id="grp">Página interna</span><b id="nm">Mobile</b></span><span style="text-align:right">Escala <span id="sc">100 %</span><b id="dm">394 × 435 px</b></span></div>
+          <div class="box" id="box"><div class="frame" id="frame"><img id="im" alt=""><span class="vm" id="vm" aria-hidden="true">Ver más</span><div id="zs"></div></div></div>
+          <div class="legend" id="lg"></div>
+        </figure>
+      </div>
+    </section>
+
+    <nav class="nav" aria-label="Secciones"><a href="#tamanos">01 Tamaños</a><a href="#cta">02 Botones (CTA)</a><a href="#lineamientos">03 Lineamientos</a><a href="#entrega">04 Entrega</a><a href="#checklist">05 Checklist</a></nav>
+
+    <section class="band" id="tamanos">
+      <div class="sec">
+        <div class="lead"><span class="num">Sección 01</span><h2>Tamaños requeridos</h2><p>Por favor enviar los materiales en los siguientes tamaños. Estos formatos ya se están entregando correctamente en algunos casos; es importante mantenerlos de forma consistente en todas las campañas.</p></div>
+        <div>
+          <div class="scale" aria-hidden="true">
+            <div><i style="width:84px;height:93px;background:var(--ink)"></i>Mobile</div>
+            <div><i style="width:166px;height:93px;background:#CFCFCB"></i>Banner interno</div>
+            <div style="flex:1;min-width:180px"><i style="width:100%;aspect-ratio:1440/811;background:#A9ADC4"></i>Open Graph</div>
+          </div>
+          <table class="stack">
+            <thead><tr><th>Versión</th><th>Dimensiones</th><th>Uso</th></tr></thead>
+            <tbody>
+              <tr><td class="k">Mobile</td><td class="d">394 × 435 px</td><td>Banner principal en dispositivos móviles</td></tr>
+              <tr><td class="k">Banner interno</td><td class="d">927 × 522 px</td><td>Banner horizontal en páginas internas (desktop/tablet)</td></tr>
+              <tr><td class="k">Open Graph (OG)</td><td class="d">1440 × 811 px</td><td>Imagen para compartir en redes y previsualización de enlaces</td></tr>
+            </tbody>
+          </table>
+          <div class="note"><span class="mono">Nota</span><p>Las dimensiones pueden entregarse a mayor resolución manteniendo la misma proporción. Lo importante es respetar el formato y la composición de cada versión.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="cta">
+      <div class="sec">
+        <div class="lead"><span class="num">Sección 02</span><h2>Botones de acción (CTA)</h2><span class="pill" style="align-self:flex-start">Sin botón en la imagen</span></div>
+        <div class="cta">
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <p class="big">No es necesario incluir el botón en las imágenes.</p>
+            <p>El botón de reserva (Book Now / Reservar) se implementa directamente en el sitio web mediante código.</p>
+            <p>Por favor, entregar las imágenes sin el botón gráfico. El equipo web se encarga de colocar el botón real en la posición adecuada según cada dispositivo.</p>
+          </div>
+          <div class="dark"><span class="mono" style="font-size:12px;color:#BDBDF8;padding-bottom:10px">Esto nos permite</span>
+            <div class="r"><b>01</b>Asignar la acción y enlace real de reserva.</div>
+            <div class="r"><b>02</b>Controlar estados (hover, active, disabled).</div>
+            <div class="r"><b>03</b>Garantizar la correcta adaptación responsive.</div>
+            <div class="r"><b>04</b>Evitar confusión del usuario con botones estáticos que no funcionan.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="lineamientos">
+      <div class="sec">
+        <div class="lead"><span class="num">Sección 03</span><h2>Lineamientos de diseño</h2></div>
+        <div class="rows">
+          <div class="r"><span>Áreas seguras</span><p>Evitar colocar textos o información relevante demasiado cerca de los bordes (margen mínimo recomendado de <span class="acc">30–40 px</span>).</p></div>
+          <div class="r"><span>Jerarquía visual</span><p>Los mensajes principales (oferta, descuento, nombre de la promoción) deben conservar su protagonismo en todas las versiones.</p></div>
+          <div class="r"><span>Composición flexible</span><p>Los elementos deben poder reacomodarse. No depender de una posición fija que solo funcione en un tamaño.</p></div>
+          <div class="r"><span>Legibilidad</span><p>Contraste adecuado y textos legibles en cada resolución.</p></div>
+          <div class="r"><span>Elementos decorativos</span><p>Palmas, fondos y recursos gráficos pueden adaptarse, siempre que no interfieran con la lectura del mensaje principal.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="entrega">
+      <div class="sec">
+        <div class="lead"><span class="num">Sección 04</span><h2>Especificaciones de entrega</h2></div>
+        <table class="stack">
+          <thead><tr><th>Elemento</th><th>Requerimiento</th></tr></thead>
+          <tbody>
+            <tr><td class="k">Archivo editable</td><td><span class="acc">PSD</span> con capas separadas y organizadas. Textos editables (no rasterizados).</td></tr>
+            <tr><td class="k">Elementos por separado</td><td>Exportar recursos gráficos individuales en <span class="acc">PNG</span> (con transparencia cuando aplique).</td></tr>
+            <tr><td class="k">Fotografías de fondo</td><td>Entregar por separado en alta resolución y formato horizontal.</td></tr>
+            <tr><td class="k">Versiones</td><td>Enviar las tres versiones: Mobile (394×435), Banner interno (927×522) y OG (1440×811).</td></tr>
+            <tr><td class="k">Sin botón</td><td>No incluir el botón de reserva en ninguna de las imágenes.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="band check" id="checklist">
+      <div class="sec">
+        <div class="lead"><span class="num" style="color:var(--blue2)">Sección 05</span><h2>Checklist de entrega</h2><p>Marca cada punto antes de enviar los materiales.</p></div>
+        <div>
+          <div class="chk" id="chk"></div>
+          <div class="prog"><span id="pc">0 de 8</span><span class="bar"><i id="pb"></i></span><button class="btn o" id="rs" type="button" style="color:#fff;border-color:#fff">Reiniciar</button></div>
+          <div class="close">Contar con estos tamaños y lineamientos desde el inicio nos permite reducir tiempos de adaptación y mantener la consistencia visual en todos los dispositivos. <span class="mono" style="color:#fff">Gracias por su apoyo.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <footer><span>Documento de referencia interno · Equipo Web</span><span>Guía de Estilos Responsive · Actualizado diciembre 2026</span></footer>
+  </main>
+</div>
+
+<script>
+{
+const C={G:['#9A9A96','#fff'],A:['#2B2BE0','#fff'],B:['#111111','#fff'],C:['#FFF600','#111'],D:['#FF5A36','#fff'],E:['#1FA35B','#fff'],F:['#1FA35B','#fff']};
+const F=[
+ {g:'Página interna',n:'Mobile',w:394,h:435,src:'img/interna-movil.jpg',z:{A:['Título / beneficio',55,28,340,98],B:['Imagen principal',90,95,330,288],C:['Campaña',70,290,330,388],D:['CTA (vía código)',145,388,255,422],E:['Decoración',0,80,70,300],F:['Decoración',325,225,394,395]}},
+ {g:'Página interna',n:'Banner interno',w:927,h:522,src:'img/interna.jpg',z:{A:['Título / beneficio',62,30,565,152],B:['Imagen principal',115,158,495,465],C:['Campaña',515,202,885,350],D:['CTA (vía código)',625,345,780,392],E:['Decoración',0,0,205,168],F:['Decoración',665,362,927,522]}},
+ {g:'Redes sociales',n:'Open Graph (OG)',w:1440,h:811,src:'img/og.jpg',z:{A:['Título / beneficio',98,58,875,235],B:['Imagen principal',180,245,775,722],C:['Campaña',805,318,1372,540],D:['CTA (vía código)',975,535,1210,610],E:['Decoración',0,0,325,262],F:['Decoración',1035,560,1440,811]}},
+ {g:'Home (adaptación SVG)',n:'Home mobile',w:420,h:322,bh:96,bt:[110,344,200,48],src:'img/home-movil.svg',z:{A:['Beneficios',108,174,318,282],B:['Descuento',215,56,400,124],C:['Campaña',25,44,212,142],D:['Botón vía código',100,334,320,402],E:['Legales',155,290,280,312,'G']}},
+ {g:'Home (adaptación SVG)',n:'Home desktop',w:675,h:150,bh:66,bt:[262,166,150,36],src:'img/home-desktop.svg',z:{A:['Beneficios',420,10,668,122],B:['Descuento',232,30,414,98],C:['Campaña',0,24,214,134],D:['Botón vía código',252,160,422,208],E:['Legales',420,122,576,140,'G']}}
+];
+const K=['A','B','C','D','E','F'];
+const $=id=>document.getElementById(id);
+let idx=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,zones=true,timer;
+$('fmt').innerHTML='<span class="g">Páginas internas · OG</span>'+F.map((f,i)=>(i===3?'<span class="g">Home (adaptación SVG)</span>':'')+`<button type="button" data-i="${i}" aria-pressed="false">${f.n}<span>${f.w}×${f.h}</span></button>`).join('');
+$('zs').innerHTML=K.map(k=>`<div class="z" data-k="${k}" style="border-color:${C[k][0]};background:${C[k][0]}26"><i style="background:${C[k][0]};color:${C[k][1]}"></i></div>`).join('');
+const show=()=>{
+ const f=F[idx],b=$('box'),bw=b.clientWidth-56,bh=b.clientHeight-56;
+ const s=Math.min(bw/f.w,Math.max(bh,200)/f.h,1.25);
+ const TH=f.h+(f.bh||0);const s2=Math.min(bw/f.w,Math.max(bh,200)/TH,1.25);$('frame').style.width=Math.round(f.w*s2)+'px';$('frame').style.height=Math.round(TH*s2)+'px';$('im').style.height=(f.h/TH*100)+'%';
+ const vm=$('vm');if(f.bt){vm.style.opacity=1;vm.style.left=f.bt[0]/f.w*100+'%';vm.style.top=f.bt[1]/TH*100+'%';vm.style.width=f.bt[2]/f.w*100+'%';vm.style.height=f.bt[3]/TH*100+'%';vm.style.fontSize=Math.max(f.bt[3]*s2*.42,9)+'px';vm.style.borderRadius=f.bt[3]*s2*.26+'px'}else{vm.style.opacity=0}
+ const im=$('im');if(im.getAttribute('src')!==f.src){im.style.opacity=0;setTimeout(()=>{im.src=f.src;im.alt='Ejemplo de banner '+f.n;im.style.opacity=1},200)}
+ $('grp').textContent=f.g;$('nm').textContent=f.n;$('dm').textContent=f.w+' × '+f.h+' px';$('sc').textContent=Math.round(s2*100)+' %';
+ document.querySelectorAll('.z').forEach(el=>{const d=f.z[el.dataset.k];
+  if(d){const c=C[d[5]||el.dataset.k];el.style.borderColor=c[0];el.style.background=c[0]+'26';el.firstChild.style.background=c[0];el.firstChild.style.color=c[1];el.style.left=d[1]/f.w*100+'%';el.style.top=d[2]/TH*100+'%';el.style.width=(d[3]-d[1])/f.w*100+'%';el.style.height=(d[4]-d[2])/TH*100+'%';el.firstChild.textContent=d[0]}
+  else{el.style.left='50%';el.style.top='50%';el.style.width='0';el.style.height='0'}
+  el.style.opacity=d&&zones?1:0});
+ document.querySelectorAll('#fmt button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.i===idx));
+ const seen={};$('lg').innerHTML=K.filter(k=>f.z[k]&&!seen[f.z[k][0]]&&(seen[f.z[k][0]]=1)).map(k=>`<span><s style="background:${C[f.z[k][5]||k][0]}"></s>${f.z[k][0]}</span>`).join('');
+};
+const tick=()=>{clearInterval(timer);if(playing)timer=setInterval(()=>{idx=(idx+1)%F.length;show()},3200);$('play').textContent=playing?'Pausar':'Reproducir'};
+$('fmt').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;idx=+t.dataset.i;playing=false;tick();show()});
+$('play').addEventListener('click',()=>{playing=!playing;tick()});
+$('zt').addEventListener('click',()=>{zones=!zones;$('zt').textContent=zones?'Ocultar zonas':'Mostrar zonas';$('zt').setAttribute('aria-pressed',zones);show()});
+const ro=new ResizeObserver(show);ro.observe($('box'));
+show();tick();
+
+document.querySelectorAll('.stack').forEach(t=>{const h=[...t.rows[0].cells].map(c=>c.textContent);[...t.tBodies[0].rows].forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||''))});
+/* Checklist */
+const L=['Versión Mobile en 394 × 435 px (o proporción equivalente).','Versión Banner interno en 927 × 522 px.','Versión Open Graph en 1440 × 811 px.','Imágenes entregadas sin botón gráfico.','Archivo PSD con capas organizadas y textos editables.','Elementos gráficos exportados por separado en PNG.','Áreas seguras respetadas en todas las versiones.','Jerarquía visual mantenida (mensajes principales visibles).'];
+let st=[];try{st=JSON.parse(localStorage.getItem('guia-chk')||'[]')}catch(e){}
+$('chk').innerHTML=L.map((t,i)=>`<label><input type="checkbox" id="c${i}" ${st[i]?'checked':''}><span></span>${t}</label>`).join('');
+const upd=()=>{const v=L.map((_,i)=>$('c'+i).checked),n=v.filter(Boolean).length;$('pc').textContent=n+' de 8';$('pb').style.width=n/8*100+'%';try{localStorage.setItem('guia-chk',JSON.stringify(v))}catch(e){}};
+$('chk').addEventListener('change',upd);$('rs').addEventListener('click',()=>{L.forEach((_,i)=>$('c'+i).checked=false);upd()});upd();
+}
+</script>
+</body>
+</html>
